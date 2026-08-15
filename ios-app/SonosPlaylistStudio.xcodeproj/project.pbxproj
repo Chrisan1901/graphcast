@@ -1,0 +1,607 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000100002 /* PlaylistStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100001 /* PlaylistStudioApp.swift */; };
+		000000000000000000100004 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100003 /* Playlist.swift */; };
+		000000000000000000100006 /* PlaylistTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100005 /* PlaylistTrack.swift */; };
+		000000000000000000100008 /* SonosBrowseItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100007 /* SonosBrowseItem.swift */; };
+		00000000000000000010000A /* SonosRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100009 /* SonosRoom.swift */; };
+		00000000000000000010000C /* DIDLLite.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010000B /* DIDLLite.swift */; };
+		00000000000000000010000E /* SOAPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010000D /* SOAPClient.swift */; };
+		000000000000000000100010 /* SSDPDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010000F /* SSDPDiscovery.swift */; };
+		000000000000000000100012 /* SonosAVTransportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100011 /* SonosAVTransportService.swift */; };
+		000000000000000000100014 /* SonosContentDirectoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100013 /* SonosContentDirectoryService.swift */; };
+		000000000000000000100016 /* SonosDeviceDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100015 /* SonosDeviceDescription.swift */; };
+		000000000000000000100018 /* SonosError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100017 /* SonosError.swift */; };
+		00000000000000000010001A /* LibraryBrowserViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100019 /* LibraryBrowserViewModel.swift */; };
+		00000000000000000010001C /* RoomStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010001B /* RoomStore.swift */; };
+		00000000000000000010001E /* SendToSonosViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010001D /* SendToSonosViewModel.swift */; };
+		000000000000000000100020 /* AddTracksFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010001F /* AddTracksFlowView.swift */; };
+		000000000000000000100022 /* LibraryBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100021 /* LibraryBrowserView.swift */; };
+		000000000000000000100024 /* PlaylistEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100023 /* PlaylistEditorView.swift */; };
+		000000000000000000100026 /* PlaylistsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100025 /* PlaylistsListView.swift */; };
+		000000000000000000100028 /* RoomsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100027 /* RoomsView.swift */; };
+		00000000000000000010002A /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100029 /* RootTabView.swift */; };
+		00000000000000000010002C /* SendToSonosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010002B /* SendToSonosView.swift */; };
+		00000000000000000010002E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010002D /* SettingsView.swift */; };
+		000000000000000000100030 /* M3UExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010002F /* M3UExporter.swift */; };
+		000000000000000000100032 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100031 /* ShareSheet.swift */; };
+		000000000000000000100034 /* DIDLLiteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100033 /* DIDLLiteTests.swift */; };
+		000000000000000000100036 /* M3UExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100035 /* M3UExporterTests.swift */; };
+		000000000000000000100038 /* PlaylistModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000100037 /* PlaylistModelTests.swift */; };
+		00000000000000000010003B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000010003A /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		00000000000000000010004A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 00000000000000000010004B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 00000000000000000010004C;
+			remoteInfo = SonosPlaylistStudio;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		000000000000000000100001 /* PlaylistStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlaylistStudioApp.swift"; sourceTree = <group>; };
+		000000000000000000100003 /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Playlist.swift"; sourceTree = <group>; };
+		000000000000000000100005 /* PlaylistTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlaylistTrack.swift"; sourceTree = <group>; };
+		000000000000000000100007 /* SonosBrowseItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SonosBrowseItem.swift"; sourceTree = <group>; };
+		000000000000000000100009 /* SonosRoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SonosRoom.swift"; sourceTree = <group>; };
+		00000000000000000010000B /* DIDLLite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DIDLLite.swift"; sourceTree = <group>; };
+		00000000000000000010000D /* SOAPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SOAPClient.swift"; sourceTree = <group>; };
+		00000000000000000010000F /* SSDPDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SSDPDiscovery.swift"; sourceTree = <group>; };
+		000000000000000000100011 /* SonosAVTransportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SonosAVTransportService.swift"; sourceTree = <group>; };
+		000000000000000000100013 /* SonosContentDirectoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SonosContentDirectoryService.swift"; sourceTree = <group>; };
+		000000000000000000100015 /* SonosDeviceDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SonosDeviceDescription.swift"; sourceTree = <group>; };
+		000000000000000000100017 /* SonosError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SonosError.swift"; sourceTree = <group>; };
+		000000000000000000100019 /* LibraryBrowserViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LibraryBrowserViewModel.swift"; sourceTree = <group>; };
+		00000000000000000010001B /* RoomStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RoomStore.swift"; sourceTree = <group>; };
+		00000000000000000010001D /* SendToSonosViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SendToSonosViewModel.swift"; sourceTree = <group>; };
+		00000000000000000010001F /* AddTracksFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AddTracksFlowView.swift"; sourceTree = <group>; };
+		000000000000000000100021 /* LibraryBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LibraryBrowserView.swift"; sourceTree = <group>; };
+		000000000000000000100023 /* PlaylistEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlaylistEditorView.swift"; sourceTree = <group>; };
+		000000000000000000100025 /* PlaylistsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlaylistsListView.swift"; sourceTree = <group>; };
+		000000000000000000100027 /* RoomsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RoomsView.swift"; sourceTree = <group>; };
+		000000000000000000100029 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RootTabView.swift"; sourceTree = <group>; };
+		00000000000000000010002B /* SendToSonosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SendToSonosView.swift"; sourceTree = <group>; };
+		00000000000000000010002D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SettingsView.swift"; sourceTree = <group>; };
+		00000000000000000010002F /* M3UExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "M3UExporter.swift"; sourceTree = <group>; };
+		000000000000000000100031 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ShareSheet.swift"; sourceTree = <group>; };
+		000000000000000000100033 /* DIDLLiteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DIDLLiteTests.swift"; sourceTree = <group>; };
+		000000000000000000100035 /* M3UExporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "M3UExporterTests.swift"; sourceTree = <group>; };
+		000000000000000000100037 /* PlaylistModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PlaylistModelTests.swift"; sourceTree = <group>; };
+		000000000000000000100039 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = <group>; };
+		00000000000000000010003A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = <group>; };
+		00000000000000000010003C /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = <group>; };
+		00000000000000000010003D /* SonosPlaylistStudio.app */ = {isa = PBXFileReference; lastKnownFileType = wrapper.application; path = "SonosPlaylistStudio.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		00000000000000000010003E /* SonosPlaylistStudioTests.xctest */ = {isa = PBXFileReference; lastKnownFileType = wrapper.cfbundle; path = "SonosPlaylistStudioTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		00000000000000000010004E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000010004F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000100043 /* Main Group */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000010003F /* SonosPlaylistStudio */,
+				000000000000000000100041 /* SonosPlaylistStudioTests */,
+				000000000000000000100042 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		00000000000000000010003F /* SonosPlaylistStudio */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000100044 /* App */,
+				000000000000000000100045 /* Models */,
+				000000000000000000100046 /* Networking */,
+				000000000000000000100047 /* ViewModels */,
+				000000000000000000100048 /* Views */,
+				000000000000000000100049 /* Utilities */,
+				00000000000000000010003A /* Assets.xcassets */,
+				000000000000000000100040 /* Preview Content */,
+			);
+			path = "SonosPlaylistStudio";
+			sourceTree = "<group>";
+		};
+		000000000000000000100044 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000100001 /* PlaylistStudioApp.swift */,
+				000000000000000000100039 /* Info.plist */,
+			);
+			path = "App";
+			sourceTree = "<group>";
+		};
+		000000000000000000100045 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000100003 /* Playlist.swift */,
+				000000000000000000100005 /* PlaylistTrack.swift */,
+				000000000000000000100007 /* SonosBrowseItem.swift */,
+				000000000000000000100009 /* SonosRoom.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+		000000000000000000100046 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000010000B /* DIDLLite.swift */,
+				00000000000000000010000D /* SOAPClient.swift */,
+				00000000000000000010000F /* SSDPDiscovery.swift */,
+				000000000000000000100011 /* SonosAVTransportService.swift */,
+				000000000000000000100013 /* SonosContentDirectoryService.swift */,
+				000000000000000000100015 /* SonosDeviceDescription.swift */,
+				000000000000000000100017 /* SonosError.swift */,
+			);
+			path = "Networking";
+			sourceTree = "<group>";
+		};
+		000000000000000000100047 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000100019 /* LibraryBrowserViewModel.swift */,
+				00000000000000000010001B /* RoomStore.swift */,
+				00000000000000000010001D /* SendToSonosViewModel.swift */,
+			);
+			path = "ViewModels";
+			sourceTree = "<group>";
+		};
+		000000000000000000100048 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000010001F /* AddTracksFlowView.swift */,
+				000000000000000000100021 /* LibraryBrowserView.swift */,
+				000000000000000000100023 /* PlaylistEditorView.swift */,
+				000000000000000000100025 /* PlaylistsListView.swift */,
+				000000000000000000100027 /* RoomsView.swift */,
+				000000000000000000100029 /* RootTabView.swift */,
+				00000000000000000010002B /* SendToSonosView.swift */,
+				00000000000000000010002D /* SettingsView.swift */,
+			);
+			path = "Views";
+			sourceTree = "<group>";
+		};
+		000000000000000000100049 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000010002F /* M3UExporter.swift */,
+				000000000000000000100031 /* ShareSheet.swift */,
+			);
+			path = "Utilities";
+			sourceTree = "<group>";
+		};
+		000000000000000000100040 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000010003C /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		000000000000000000100041 /* SonosPlaylistStudioTests */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000100033 /* DIDLLiteTests.swift */,
+				000000000000000000100035 /* M3UExporterTests.swift */,
+				000000000000000000100037 /* PlaylistModelTests.swift */,
+			);
+			path = "SonosPlaylistStudioTests";
+			sourceTree = "<group>";
+		};
+		000000000000000000100042 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000010003D /* SonosPlaylistStudio.app */,
+				00000000000000000010003E /* SonosPlaylistStudioTests.xctest */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		00000000000000000010004C /* SonosPlaylistStudio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000100055 /* Build configuration list for PBXNativeTarget "SonosPlaylistStudio" */;
+			buildPhases = (
+				000000000000000000100050 /* Sources */,
+				00000000000000000010004E /* Frameworks */,
+				000000000000000000100052 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SonosPlaylistStudio;
+			productName = SonosPlaylistStudio;
+			productReference = 00000000000000000010003D /* SonosPlaylistStudio.app */;
+			productType = "com.apple.product-type.application";
+		};
+		00000000000000000010004D /* SonosPlaylistStudioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000100056 /* Build configuration list for PBXNativeTarget "SonosPlaylistStudioTests" */;
+			buildPhases = (
+				000000000000000000100051 /* Sources */,
+				00000000000000000010004F /* Frameworks */,
+				000000000000000000100053 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000100054 /* PBXTargetDependency */,
+			);
+			name = SonosPlaylistStudioTests;
+			productName = SonosPlaylistStudioTests;
+			productReference = 00000000000000000010003E /* SonosPlaylistStudioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		00000000000000000010004B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					00000000000000000010004C = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					00000000000000000010004D = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 00000000000000000010004C;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000100057 /* Build configuration list for PBXProject "SonosPlaylistStudio" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000100043;
+			productRefGroup = 000000000000000000100042 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				00000000000000000010004C /* SonosPlaylistStudio */,
+				00000000000000000010004D /* SonosPlaylistStudioTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000100052 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000010003B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000100053 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000100050 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000100002 /* PlaylistStudioApp.swift in Sources */,
+				000000000000000000100004 /* Playlist.swift in Sources */,
+				000000000000000000100006 /* PlaylistTrack.swift in Sources */,
+				000000000000000000100008 /* SonosBrowseItem.swift in Sources */,
+				00000000000000000010000A /* SonosRoom.swift in Sources */,
+				00000000000000000010000C /* DIDLLite.swift in Sources */,
+				00000000000000000010000E /* SOAPClient.swift in Sources */,
+				000000000000000000100010 /* SSDPDiscovery.swift in Sources */,
+				000000000000000000100012 /* SonosAVTransportService.swift in Sources */,
+				000000000000000000100014 /* SonosContentDirectoryService.swift in Sources */,
+				000000000000000000100016 /* SonosDeviceDescription.swift in Sources */,
+				000000000000000000100018 /* SonosError.swift in Sources */,
+				00000000000000000010001A /* LibraryBrowserViewModel.swift in Sources */,
+				00000000000000000010001C /* RoomStore.swift in Sources */,
+				00000000000000000010001E /* SendToSonosViewModel.swift in Sources */,
+				000000000000000000100020 /* AddTracksFlowView.swift in Sources */,
+				000000000000000000100022 /* LibraryBrowserView.swift in Sources */,
+				000000000000000000100024 /* PlaylistEditorView.swift in Sources */,
+				000000000000000000100026 /* PlaylistsListView.swift in Sources */,
+				000000000000000000100028 /* RoomsView.swift in Sources */,
+				00000000000000000010002A /* RootTabView.swift in Sources */,
+				00000000000000000010002C /* SendToSonosView.swift in Sources */,
+				00000000000000000010002E /* SettingsView.swift in Sources */,
+				000000000000000000100030 /* M3UExporter.swift in Sources */,
+				000000000000000000100032 /* ShareSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000100051 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000100034 /* DIDLLiteTests.swift in Sources */,
+				000000000000000000100036 /* M3UExporterTests.swift in Sources */,
+				000000000000000000100038 /* PlaylistModelTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000100054 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 00000000000000000010004C /* SonosPlaylistStudio */;
+			targetProxy = 00000000000000000010004A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000100058 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000100059 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		00000000000000000010005A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SonosPlaylistStudio/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "SonosPlaylistStudio/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisan1901.sonosplayliststudio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		00000000000000000010005B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"SonosPlaylistStudio/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "SonosPlaylistStudio/Info.plist";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisan1901.sonosplayliststudio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		00000000000000000010005C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisan1901.sonosplayliststudio.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SonosPlaylistStudio.app/SonosPlaylistStudio";
+				TEST_TARGET_NAME = "SonosPlaylistStudio";
+			};
+			name = Debug;
+		};
+		00000000000000000010005D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chrisan1901.sonosplayliststudio.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SonosPlaylistStudio.app/SonosPlaylistStudio";
+				TEST_TARGET_NAME = "SonosPlaylistStudio";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000100057 /* Build configuration list for PBXProject "SonosPlaylistStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000100058 /* Debug */,
+				000000000000000000100059 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000100055 /* Build configuration list for PBXNativeTarget "SonosPlaylistStudio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000010005A /* Debug */,
+				00000000000000000010005B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000100056 /* Build configuration list for PBXNativeTarget "SonosPlaylistStudioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00000000000000000010005C /* Debug */,
+				00000000000000000010005D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 00000000000000000010004B /* Project object */;
+}
