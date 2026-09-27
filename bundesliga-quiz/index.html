@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bundesliga-Quiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- ARTIFACT-START -->
+<title>Anstoß Bundesliga-Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #e9efeb;
+    --surface: #ffffff;
+    --ink: #10231b;
+    --muted: #55695f;
+    --line: #cbd8d0;
+    --pitch: #1b5a3d;
+    --pitch-ink: #f3f8f4;
+    --accent: #d42a3c;
+    --good: #1f8a4c;
+    --good-bg: #dff2e6;
+    --bad: #c62838;
+    --bad-bg: #fbe3e5;
+    --focus: #e0a91b;
+    --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0b1611;
+      --surface: #13231b;
+      --ink: #e6efe9;
+      --muted: #97aba0;
+      --line: #274034;
+      --pitch: #123f2b;
+      --pitch-ink: #eef6f0;
+      --accent: #ff5b6b;
+      --good: #4cc47f;
+      --good-bg: #173a27;
+      --bad: #ff6b78;
+      --bad-bg: #3d1a1f;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b1611;
+    --surface: #13231b;
+    --ink: #e6efe9;
+    --muted: #97aba0;
+    --line: #274034;
+    --pitch: #123f2b;
+    --pitch-ink: #eef6f0;
+    --accent: #ff5b6b;
+    --good: #4cc47f;
+    --good-bg: #173a27;
+    --bad: #ff6b78;
+    --bad-bg: #3d1a1f;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.5;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px));
+    padding-block: 20px 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+
+  /* Anzeigetafel */
+  .board {
+    background: var(--pitch);
+    color: var(--pitch-ink);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px 16px;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 48px, transparent 48px 96px);
+  }
+  .brand { display: flex; flex-direction: column; gap: 2px; }
+  .brand small {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; font-weight: 600;
+  }
+  .brand h1 {
+    margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 5vw, 40px);
+    line-height: 1; letter-spacing: .01em; text-transform: uppercase;
+  }
+  .score {
+    font-family: var(--display); font-weight: 900; font-size: clamp(34px, 6vw, 50px); line-height: 1;
+    font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px;
+  }
+  .score .colon { opacity: .6; }
+  .score-label { grid-column: 2; justify-self: end; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; font-weight: 600; margin-top: -4px; }
+  .track { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 8px; }
+  .track span { height: 8px; border-radius: 2px; background: rgba(255,255,255,.18); }
+  .track span.now { background: var(--pitch-ink); }
+  .track span.ok { background: #5fd38e; }
+  .track span.no { background: #ff7482; }
+
+  /* Frage */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .qno { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .club { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .question { margin: 0; font-size: clamp(22px, 3.4vw, 28px); line-height: 1.3; font-weight: 700; text-wrap: balance; }
+
+  .answers { display: grid; gap: 12px; }
+  .answer {
+    appearance: none; width: 100%; text-align: left; cursor: pointer;
+    font: inherit; color: var(--ink);
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    min-height: 64px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 14px;
+    transition: border-color .15s, background-color .15s, transform .1s;
+  }
+  .answer:hover:not(:disabled) { border-color: var(--pitch); }
+  .answer:active:not(:disabled) { transform: scale(.99); }
+  .answer:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .answer .key {
+    flex: none; width: 36px; height: 36px; border-radius: 8px;
+    display: grid; place-items: center;
+    font-family: var(--display); font-weight: 900; font-size: 20px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  }
+  .answer .txt { font-weight: 600; font-size: 19px; }
+  .answer:disabled { cursor: default; }
+  .answer.correct { border-color: var(--good); background: var(--good-bg); }
+  .answer.correct .key { background: var(--good); border-color: var(--good); color: #fff; }
+  .answer.wrong { border-color: var(--bad); background: var(--bad-bg); }
+  .answer.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .answer.dim { opacity: .55; }
+
+  .fact {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .verdict { font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; letter-spacing: .03em; line-height: 1; }
+  .verdict.ok { color: var(--good); }
+  .verdict.no { color: var(--bad); }
+  .fact p { margin: 0; color: var(--ink); max-width: 65ch; }
+  .fact .tag { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+  .actions { display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    appearance: none; cursor: pointer; font: inherit;
+    font-family: var(--display); font-weight: 900; font-size: 22px; text-transform: uppercase; letter-spacing: .04em;
+    min-height: 56px; padding: 10px 28px; border-radius: 12px;
+    background: var(--accent); color: #fff; border: 0;
+  }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+
+  /* Ergebnis */
+  .result-head { display: flex; flex-direction: column; gap: 6px; }
+  .big {
+    font-family: var(--display); font-weight: 900; font-size: clamp(64px, 14vw, 110px); line-height: .9;
+    font-variant-numeric: tabular-nums; color: var(--pitch);
+  }
+  :root[data-theme="dark"] .big { color: var(--good); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .big { color: var(--good); } }
+  .big small { font-size: .4em; color: var(--muted); }
+  .rank { margin: 0; font-size: 24px; font-weight: 700; text-wrap: balance; }
+  .sub { margin: 0; color: var(--muted); }
+  .review { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .review li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .review .mark { font-weight: 800; font-size: 18px; }
+  .review .mark.ok { color: var(--good); }
+  .review .mark.no { color: var(--bad); }
+  .review .q { font-weight: 600; }
+  .review .a { color: var(--muted); font-size: 16px; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+  @media (min-width: 700px) {
+    .answers { grid-template-columns: 1fr 1fr; }
+    .answers .answer:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .answer { transition: none; }
+    .answer:active:not(:disabled) { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="board" aria-label="Anzeigetafel">
+    <div class="brand">
+      <small>20 Fragen · Vereine &amp; Kuriositäten</small>
+      <h1>Anstoß Bundesliga-Quiz</h1>
+    </div>
+    <div class="score" aria-live="polite"><span id="s-ok">0</span><span class="colon">:</span><span id="s-no">0</span></div>
+    <div class="score-label">Richtig : Falsch</div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </header>
+
+  <main class="card" id="quiz">
+    <div class="meta">
+      <span class="qno" id="qno">Frage 1 / 20</span>
+      <span class="club" id="club"></span>
+    </div>
+    <h2 class="question" id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="fact" id="fact" hidden>
+      <span class="verdict" id="verdict"></span>
+      <span class="tag">Hintergrund</span>
+      <p id="fact-text"></p>
+    </div>
+    <div class="actions" id="actions" hidden>
+      <button class="btn" id="next" type="button">Nächste Frage</button>
+    </div>
+  </main>
+
+  <section class="card" id="result" hidden>
+    <div class="result-head">
+      <p class="section-label">Abpfiff</p>
+      <div class="big" id="final"></div>
+      <p class="rank" id="rank"></p>
+      <p class="sub" id="best"></p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="restart" type="button">Neues Spiel</button>
+    </div>
+    <p class="section-label">Spielbericht</p>
+    <ul class="review" id="review"></ul>
+  </section>
+</div>
+
+<script>
+(function () {
+  // Die erste Antwort in "a" ist jeweils die richtige; die Reihenfolge wird beim Spielen gemischt.
+  const QUESTIONS = [
+    { club: "FC Schalke 04",
+      q: "Welcher Verein trägt den Spitznamen „Die Knappen“?",
+      a: ["FC Schalke 04", "VfL Bochum", "Borussia Dortmund", "MSV Duisburg", "Rot-Weiss Essen"],
+      f: "Ein Knappe ist ein ausgebildeter Bergmann. Der Name erinnert an die Bergbautradition in Gelsenkirchen – die Spieler laufen bis heute zum Steigerlied ein." },
+    { club: "Hamburger SV",
+      q: "In welchem Stadion zählte eine Uhr die ununterbrochene Bundesliga-Zugehörigkeit – bis zum ersten Abstieg 2018?",
+      a: ["Hamburger SV", "1. FC Köln", "Werder Bremen", "1. FC Kaiserslautern", "Eintracht Frankfurt"],
+      f: "Der HSV war seit der Gründung 1963 dabei. Die Stadionuhr stoppte nach 54 Jahren, 261 Tagen und einigen Stunden beim ersten Abstieg der Vereinsgeschichte." },
+    { club: "1. FC Köln",
+      q: "Wer wurde 1963/64 der erste Meister der Bundesliga?",
+      a: ["1. FC Köln", "1. FC Nürnberg", "Borussia Dortmund", "Hamburger SV", "Meidericher SV"],
+      f: "Der FC holte den ersten Bundesliga-Titel mit sechs Punkten Vorsprung vor dem Meidericher SV, dem heutigen MSV Duisburg." },
+    { club: "1. FC Köln",
+      q: "Wie heißt der lebende Geißbock, das Maskottchen des 1. FC Köln?",
+      a: ["Hennes", "Jupp", "Kalle", "Toni", "Bernd"],
+      f: "Benannt nach Trainer Hennes Weisweiler. Seit 1950 gibt es eine Reihe von Geißböcken; der aktuelle trägt den Namen Hennes IX." },
+    { club: "Bayer 04 Leverkusen",
+      q: "Welcher Verein wurde als erster Meister der Bundesliga-Geschichte ohne eine einzige Niederlage?",
+      a: ["Bayer 04 Leverkusen", "FC Bayern München", "Borussia Dortmund", "VfB Stuttgart", "Borussia Mönchengladbach"],
+      f: "Unter Xabi Alonso holte Bayer 2023/24 in 34 Spielen 28 Siege und 6 Remis. Damit war auch der alte Spott „Vizekusen“ erledigt." },
+    { club: "Borussia Dortmund",
+      q: "Die Südtribüne mit rund 25.000 Stehplätzen, die „Gelbe Wand“, steht im Stadion welches Vereins?",
+      a: ["Borussia Dortmund", "FC Schalke 04", "1. FC Union Berlin", "Borussia Mönchengladbach", "VfL Wolfsburg"],
+      f: "Sie gilt als größte Stehplatztribüne Europas. Zusammen fasst das Stadion bei Bundesligaspielen über 81.000 Zuschauer." },
+    { club: "1. FC Union Berlin",
+      q: "Bei welchem Verein bauten über 2.000 Fans 2008/09 in freiwilliger Arbeit das eigene Stadion um?",
+      a: ["1. FC Union Berlin", "FC St. Pauli", "Hertha BSC", "SC Freiburg", "1. FC Heidenheim"],
+      f: "An der Alten Försterei leisteten Fans rund 140.000 unbezahlte Arbeitsstunden. Bekannt ist der Verein auch für sein Weihnachtssingen im Stadion." },
+    { club: "1. FC Heidenheim",
+      q: "Welchen Verein führte Trainer Frank Schmidt ab 2007 von der Oberliga bis in die Bundesliga?",
+      a: ["1. FC Heidenheim", "SC Paderborn 07", "SV Sandhausen", "Jahn Regensburg", "FC Augsburg"],
+      f: "Schmidt übernahm im September 2007 und schaffte 2023 den Aufstieg in die Bundesliga – eine der längsten Amtszeiten im deutschen Profifußball." },
+    { club: "Eintracht Frankfurt",
+      q: "Welcher Verein hat einen lebenden Steinadler namens „Attila“ als Maskottchen?",
+      a: ["Eintracht Frankfurt", "Arminia Bielefeld", "1. FC Nürnberg", "Hertha BSC", "1. FC Kaiserslautern"],
+      f: "Der Adler steht im Vereinswappen. Attila wird von einem Falkner betreut und ist bei Heimspielen im Stadion zu sehen." },
+    { club: "1. FC Kaiserslautern",
+      q: "Welcher Verein wurde 1997/98 als Aufsteiger direkt Deutscher Meister?",
+      a: ["1. FC Kaiserslautern", "Werder Bremen", "VfL Wolfsburg", "TSG Hoffenheim", "VfB Stuttgart"],
+      f: "Unter Otto Rehhagel gelang den Roten Teufeln etwas, das bis heute einmalig ist: Meister in der ersten Saison nach dem Aufstieg." },
+    { club: "1. FC Nürnberg",
+      q: "Welcher Verein stieg 1969 als amtierender Deutscher Meister aus der Bundesliga ab?",
+      a: ["1. FC Nürnberg", "TSV 1860 München", "Eintracht Braunschweig", "1. FC Köln", "1. FC Kaiserslautern"],
+      f: "Der „Club“ wurde 1968 unter Max Merkel Meister und stieg ein Jahr später ab. Das ist keinem anderen Titelverteidiger passiert." },
+    { club: "Tasmania 1900 Berlin",
+      q: "Welcher Verein gewann 1965/66 nur zwei Spiele und gilt als schlechteste Mannschaft der Bundesliga-Geschichte?",
+      a: ["Tasmania 1900 Berlin", "SpVgg Greuther Fürth", "SC Paderborn 07", "Arminia Bielefeld", "FC Schalke 04"],
+      f: "Tasmania holte 8:60 Punkte (Zwei-Punkte-Regel) bei 15:108 Toren. Mehrere Negativrekorde dieser Saison stehen bis heute." },
+    { club: "SpVgg Greuther Fürth",
+      q: "Welcher Verein blieb in seiner ersten Bundesliga-Saison 2012/13 ohne einen einzigen Heimsieg?",
+      a: ["SpVgg Greuther Fürth", "SC Paderborn 07", "SV Darmstadt 98", "FC Ingolstadt 04", "Eintracht Braunschweig"],
+      f: "Alle vier Saisonsiege holte das Kleeblatt auswärts. Kein anderer Bundesligist blieb eine komplette Saison zu Hause sieglos." },
+    { club: "VfL Wolfsburg",
+      q: "Welches Sturmduo schoss den VfL Wolfsburg 2009 mit zusammen 54 Toren zur Meisterschaft?",
+      a: ["Grafite & Edin Džeko", "Ailton & Ivan Klasnić", "Miroslav Klose & Lukas Podolski", "Robert Lewandowski & Thomas Müller", "Pierre-Emerick Aubameyang & Marco Reus"],
+      f: "Grafite traf 28-mal, Džeko 26-mal. Unter Felix Magath holte der VfL seinen bisher einzigen Meistertitel." },
+    { club: "TSG Hoffenheim",
+      q: "Welcher Verein wurde 2008 in seiner ersten Bundesliga-Saison als Aufsteiger Herbstmeister?",
+      a: ["TSG Hoffenheim", "RB Leipzig", "1. FSV Mainz 05", "FC Augsburg", "1. FC Heidenheim"],
+      f: "Das Dorf mit gut 3.000 Einwohnern spielte Anfang der 1990er noch in der Kreisliga. Mit Trainer Ralf Rangnick stand die TSG nach der Hinrunde 2008/09 ganz oben." },
+    { club: "FC St. Pauli",
+      q: "Welcher Verein hat den Totenkopf als bekanntes inoffizielles Symbol?",
+      a: ["FC St. Pauli", "1. FC Union Berlin", "Hansa Rostock", "Holstein Kiel", "Altona 93"],
+      f: "Fans brachten die Piratenflagge in den 1980ern ans Millerntor. Heute ist der Totenkopf fester Teil des Vereins-Merchandisings." },
+    { club: "FC Bayern München",
+      q: "Wie viele Meistertitel in Folge holte der FC Bayern von 2013 bis 2023?",
+      a: ["11", "8", "9", "10", "12"],
+      f: "Die Serie von 2012/13 bis 2022/23 ist Rekord in den großen europäischen Ligen. Beendet wurde sie 2024 von Bayer Leverkusen." },
+    { club: "1. FSV Mainz 05",
+      q: "Bei welchem Verein ertönt nach Heimtoren der Narrhallamarsch?",
+      a: ["1. FSV Mainz 05", "1. FC Köln", "Fortuna Düsseldorf", "Borussia Mönchengladbach", "SV Darmstadt 98"],
+      f: "Mainz ist eine Hochburg der Fastnacht. Der Marsch aus der Fastnacht ist seit Jahren die Torhymne der Nullfünfer." },
+    { club: "Borussia Mönchengladbach",
+      q: "Beim „Pfostenbruch vom Bökelberg“ 1971 brach ein Torpfosten. Wessen Heimstadion war das?",
+      a: ["Borussia Mönchengladbach", "VfL Bochum", "MSV Duisburg", "FC Schalke 04", "Arminia Bielefeld"],
+      f: "Beim Stand von 1:1 gegen Werder Bremen landete Herbert Laumen im Netz, der Pfosten brach. Das Spiel wurde für Bremen gewertet. Meister wurden die Fohlen trotzdem." },
+    { club: "VfL Bochum",
+      q: "Welcher Verein hieß wegen seiner Bundesliga-Zugehörigkeit von 1971 bis 1993 „die Unabsteigbaren“?",
+      a: ["VfL Bochum", "Arminia Bielefeld", "Eintracht Braunschweig", "MSV Duisburg", "Hertha BSC"],
+      f: "22 Jahre hielt sich der VfL ohne große Stars in der Liga. Herbert Grönemeyer setzte der Stadt mit „Bochum“ ein Denkmal, das bis heute vor Anpfiff läuft." }
+  ];
+
+  const KEYS = ["A", "B", "C", "D", "E"];
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    track: $("track"), ok: $("s-ok"), no: $("s-no"),
+    quiz: $("quiz"), qno: $("qno"), club: $("club"), question: $("question"), answers: $("answers"),
+    fact: $("fact"), verdict: $("verdict"), factText: $("fact-text"), actions: $("actions"), next: $("next"),
+    result: $("result"), final: $("final"), rank: $("rank"), best: $("best"), review: $("review"), restart: $("restart")
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let deck, idx, results;
+
+  function newGame() {
+    deck = shuffle(QUESTIONS).map((item) => ({ ...item, options: shuffle(item.a), correct: item.a[0] }));
+    idx = 0;
+    results = [];
+    el.result.hidden = true;
+    el.quiz.hidden = false;
+    render();
+  }
+
+  function renderBoard() {
+    const ok = results.filter((r) => r.ok).length;
+    el.ok.textContent = ok;
+    el.no.textContent = results.length - ok;
+    el.track.innerHTML = "";
+    for (let i = 0; i < deck.length; i++) {
+      const s = document.createElement("span");
+      if (i < results.length) s.className = results[i].ok ? "ok" : "no";
+      else if (i === idx && !el.quiz.hidden) s.className = "now";
+      el.track.appendChild(s);
+    }
+  }
+
+  function render() {
+    const item = deck[idx];
+    el.qno.textContent = "Frage " + (idx + 1) + " / " + deck.length;
+    el.club.textContent = "";
+    el.question.textContent = item.q;
+    el.answers.innerHTML = "";
+    item.options.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "answer";
+      b.id = "answer-" + i;
+      b.innerHTML = '<span class="key"></span><span class="txt"></span>';
+      b.querySelector(".key").textContent = KEYS[i];
+      b.querySelector(".txt").textContent = opt;
+      b.addEventListener("click", () => choose(i));
+      el.answers.appendChild(b);
+    });
+    el.fact.hidden = true;
+    el.actions.hidden = true;
+    renderBoard();
+  }
+
+  function choose(i) {
+    const item = deck[idx];
+    if (results.length > idx) return;
+    const picked = item.options[i];
+    const ok = picked === item.correct;
+    results.push({ q: item.q, picked, correct: item.correct, ok });
+
+    [...el.answers.children].forEach((b, j) => {
+      b.disabled = true;
+      const opt = item.options[j];
+      if (opt === item.correct) b.classList.add("correct");
+      else if (j === i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+
+    el.club.textContent = item.club;
+    el.verdict.textContent = ok ? "Treffer!" : "Daneben – richtig: " + item.correct;
+    el.verdict.className = "verdict " + (ok ? "ok" : "no");
+    el.factText.textContent = item.f;
+    el.fact.hidden = false;
+    el.next.textContent = idx === deck.length - 1 ? "Zum Ergebnis" : "Nächste Frage";
+    el.actions.hidden = false;
+    renderBoard();
+    el.next.focus({ preventScroll: true });
+    el.actions.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  }
+
+  function rankFor(n) {
+    if (n === 20) return "Meisterschale! Fehlerfrei – du bist ein echter Bundesliga-Experte.";
+    if (n >= 17) return "Champions-League-Platz. Da kennt sich jemand richtig aus.";
+    if (n >= 13) return "Europapokal in Reichweite. Solide Saison.";
+    if (n >= 9) return "Gesichertes Mittelfeld. Da geht noch was.";
+    if (n >= 5) return "Abstiegskampf. Ab in die Sommervorbereitung!";
+    return "Tasmania-Niveau. Zeit für eine neue Saison.";
+  }
+
+  function showResult() {
+    const n = results.filter((r) => r.ok).length;
+    el.quiz.hidden = true;
+    el.result.hidden = false;
+    el.final.innerHTML = n + '<small> / ' + deck.length + '</small>';
+    el.rank.textContent = rankFor(n);
+
+    let best = n;
+    try {
+      const prev = parseInt(localStorage.getItem("bl-quiz-best") || "0", 10);
+      best = Math.max(prev, n);
+      localStorage.setItem("bl-quiz-best", String(best));
+    } catch (e) { /* Speicher nicht verfügbar */ }
+    el.best.textContent = "Dein Rekord: " + best + " von " + deck.length + " Punkten";
+
+    el.review.innerHTML = "";
+    results.forEach((r) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="mark"></span><div><div class="q"></div><div class="a"></div></div>';
+      const m = li.querySelector(".mark");
+      m.textContent = r.ok ? "✓" : "✗";
+      m.className = "mark " + (r.ok ? "ok" : "no");
+      li.querySelector(".q").textContent = r.q;
+      li.querySelector(".a").textContent = r.ok ? "Richtig: " + r.correct : "Deine Antwort: " + r.picked + " · Richtig: " + r.correct;
+      el.review.appendChild(li);
+    });
+    renderBoard();
+    window.scrollTo({ top: 0 });
+  }
+
+  el.next.addEventListener("click", () => {
+    if (idx === deck.length - 1) { showResult(); return; }
+    idx++;
+    render();
+    window.scrollTo({ top: 0 });
+  });
+  el.restart.addEventListener("click", () => { newGame(); window.scrollTo({ top: 0 }); });
+
+  document.addEventListener("keydown", (e) => {
+    if (el.quiz.hidden) return;
+    const k = e.key.toUpperCase();
+    const i = KEYS.indexOf(k);
+    if (i >= 0 && results.length === idx) choose(i);
+  });
+
+  newGame();
+})();
+</script>
+<!-- ARTIFACT-END -->
+</body>
+</html>
